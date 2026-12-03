@@ -1,0 +1,29 @@
+name: Weekly update
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 13 * * 2"   # Tuesdays 13:17 UTC (5:17 am Pacific), so the latest curve is always a Friday
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Run update
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python scripts/update.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/disability.db images exports
+          git diff --staged --quiet || (git commit -m "Weekly update" && git push)
