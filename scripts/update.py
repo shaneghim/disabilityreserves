@@ -212,7 +212,8 @@ print(f"History: {len(history)} weeks")
 #Charts
 IMAGES = ROOT / "images"
 IMAGES.mkdir(exist_ok=True)
-curve_label = f"{pd.Timestamp(curve_date):%B %d, %Y}"
+ts = pd.Timestamp(curve_date)
+curve_label = f"{ts:%B} {ts.day}, {ts.year}"
 
 dollars = FuncFormatter(lambda x, _: f"${x / 1000:,.0f}K" if x else "$0")
 
