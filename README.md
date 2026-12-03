@@ -103,4 +103,4 @@ I could add the diagnosis-specific rates to show how much the reserve depends on
 
 **Limitations**
 
-This project values a single claim with the no-diagnosis rates, while real reserves are set on blocks of claims and vary by diagnosis. It pays benefits at the end of each month, ignores offsets like Social Security, and treats Treasury par yields as spot rates with straight-line interpolation. Recovery rates past 21 years on claim reuse the table's last row, the valuation margin makes the reserve conservative rather than a best estimate, and the Excel calculator rounds months paid down to the nearest 6.
+This project values a single claim with the no-diagnosis rates, while real reserves are set on blocks of claims and vary by diagnosis. It pays benefits at the end of each month, ignores offsets like Social Security, and treats Treasury par yields as spot rates. Recovery rates past 21 years on claim reuse the table's last row, the valuation margin makes the reserve conservative rather than a best estimate, and the Excel calculator rounds months paid down to the nearest 6.
