@@ -170,6 +170,9 @@ if pd.read_sql("SELECT COUNT(*) AS n FROM reserve_history", conn)["n"].iloc[0] <
     backfill.to_sql("reserve_history", conn, if_exists="append", index=False)
     print(f"Backfilled {len(backfill)} weeks")
 
+#keep the history to one point per week: drop earlier non-Friday rows (from manual runs), keeping only the newest
+conn.execute("DELETE FROM reserve_history WHERE strftime('%w', date) != '5' AND date < ?", (curve_date,))
+
 #this run's curve: delete-then-insert so a rerun on the same date replaces the row instead of duplicating it
 conn.execute("DELETE FROM reserve_history WHERE date = ?", (curve_date,))
 conn.commit()
